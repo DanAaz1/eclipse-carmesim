@@ -96,28 +96,45 @@ def facez(x,y):
     t=max(.0001,1-(abs(x)/w)**2.40)**.50
     return cen+f*t+relief(x,y)
 def relief(x,y):
-    return (.50*bell(x/1.22)*bell((y-166.6)/2.6)+1.00*bell(x/1.04)*bell((y-164.83)/.89)
-      +.36*bell(x/2)*bell((y-162.6)/1.04)-.33*bell((abs(x)-3.45)/2.05)*bell((y-169)/1.23)+.14*bell((abs(x)-4.45)/2.4)*bell((y-166.9)/1.44))
+    return (.50*bell(x/1.22)*bell((y-166.6)/2.6)+.975*bell(x/.97)*bell((y-164.91)/.844)
+      +.41*bell(x/2)*bell((y-162.6)/1.01)-.33*bell((abs(x)-3.45)/2.05)*bell((y-169)/1.23)+.14*bell((abs(x)-4.45)/2.4)*bell((y-166.9)/1.44))
 profile=PchipInterpolator([158.55,158.72,159.45,160.65,162.3,164,166.7,169.4,171.5,174.5,177,179.6,181.1,181.7],
-[[.17,.32,.4,7.4],[.89,1.5,1.2,6.4],[1.87,3.1,2.1,5.01],[3.3,4.8,4.65,3.3],[4.98,6.3,6.8,2.1],[5.94,7.5,8.6,.88],[7.24,8.39,9.3,.23],[7.81,8.67,9.65,0],[7.87,8.92,9.66,-.05],[7.8,8.63,9.34,-.04],[7,7.8,8.24,-.1],[5.4,6.5,6.6,-.22],[3,3.44,3.44,-.39],[.18,.22,.22,-.47]])
+[[.43,.32,.4,7.4],[.98,1.5,1.2,6.4],[1.94,3.1,2.1,5.01],[3.41,4.8,4.65,3.3],[4.97,6.3,6.8,2.1],[5.94,7.5,8.6,.88],[7.24,8.39,9.3,.23],[7.81,8.67,9.65,0],[7.87,8.92,9.66,-.05],[7.8,8.63,9.34,-.04],[7,7.8,8.24,-.1],[5.4,6.5,6.6,-.22],[3,3.44,3.44,-.39],[.18,.22,.22,-.47]])
 group='Pele';joint='head'
+PELE='e5ced1'
+MEIA='c29fa9'
+def tom(a):
+    return fade(PELE,MEIA,.78*ease((a-.61)/.85)+.12*ease(a/1.61))
+
 def jaw(x,y,z):return (x,y-.82*ease((163-y)/3.4),z-.24*ease((163-y)/3.5))
 P=[];C=[]
-for y in np.unique(np.r_[np.linspace(158.55,181.69,76),np.linspace(161.6,165.7,18)]):
+for y in np.unique(np.r_[np.linspace(158.55,181.69,76),np.linspace(161.6,170.5,58)]):
     row=[];cr=[];w,f,d,cen=profile(y)
-    for q in np.linspace(-pi,pi,120,endpoint=False):
+    for q in np.linspace(-pi,pi,176,endpoint=False):
         x=w*sin(q);z=facez(x,y) if cos(q)>1.e-6 else cen+d*cos(q)
         row.append((x,y,z))
-        a=abs(x); v=fade('e8cfd2','b68e9d',.78*ease((abs(q)-.59)/.90)+.2*ease((y-170)/3))
+        a=abs(x); v=fade(tom(abs(q)),'b696a4',.24*ease((y-170)/3))
         v=fade(v,'7a475c',.69*bell((a-3.65)/2.48)*bell((y-169.42)/1.22))
-        v=fade(v,'df8991',.35*bell((a-4.5)/2.4)*bell((y-167.3)/1.2))
-        v=fade(v,'956373',.35*bell((x+.56)/.63)*bell((y-165.3)/1.15)+.48*bell(x/.79)*bell((y-164.38)/.32))
-        v=fade(v,'b88590',.51*bell(x/1.35)*bell((y-161.5)/.32))
+        v=fade(v,'df8991',.26*bell((a-4.5)/2.4)*bell((y-167.3)/1.2))
+        v=fade(v,'956373',.18*bell((x+.56)/.55)*bell((y-165.3)/1.15)+.48*bell(x/.79)*bell((y-164.38)/.32))
+        v=fade(v,'b88590',.31*bell(x/1.35)*bell((y-161.5)/.32))
         v=fade(v,'875669',.51*ease((y-170.4+.5*sin(x*2))/3.5))
         v=fade(v,'966978',.33*ease((abs(x)-5.02)/1.37)*ease((y-163.64)/.61))
         if y>167.3:
             v=fade(v,'935e71',.33*ease((y-167.42)/2.1)*bell((x+.6)/1.38))
-        v=fade(v,'82576a',.20*ease((abs(q)-.95)/.23))
+        v=fade(v,'896472',.11*ease((abs(q)-.98)/.38))
+        if cos(q)>.14:
+            # Arista de luz, plano lateral e sombra sob a ponta do nariz.
+            v=fade(v,'a37580',.17*bell((x+.58)/.51)*bell((y-165.7)/1.46))
+            v=fade(v,'875c68',.30*ease((.1-x)/.26)*bell((x+.66)/.96)*bell((y-165.22)/.98))
+            v=fade(v,'fff1ee',.44*bell((x-.21)/.22)*bell((y-165.47)/.51))
+            v=fade(v,'905e68',.5*bell((y-164.29-.43*abs(x))/.19)*bell(x/.87))
+            v=fade(v,'81485c',.26*bell((y-162.64)/.36)*bell((a-1.81)/.54))
+            v=fade(v,'ac8190',.28*bell(x/1.16)*bell((y-161.43)/.223))
+            v=fade(v,'ffa99d',.127*bell((a-4.17)/1.83)*bell((y-167.1)/.6))
+            v=fade(v,'6e3f51',.38*bell((a-3.84)/2.14)*bell((y-169.42-.131*(a-3.6))/.43))
+        if y<163.51 and z<5.66:
+            v=fade(v,'a67d87',.23*ease((5.66-z)/2.9)*ease((163.51-y)/1.7))
         cr.append(v)
     P.append(row);C.append(cr)
 rows(P,C,joint,{'aa':jaw},closed=True)
@@ -125,18 +142,18 @@ def onface(points,r,c,m=None,off=.033,n=18):
     S=CubicSpline(np.linspace(0,1,len(points)),points,bc_type='natural')(np.linspace(0,1,n))
     line([(x,y,facez(x,y)+off) for x,y in S],r,c,m=m,n=0)
 for s in [-1,1]:
-    ellipse(7.36*s,166.65,.85,1.3,2.2,.88,'d6aeb2')
+    ellipse(7.36*s,166.65,.85,1.3,2.2,.88,'dec1c6')
     ellipse(7.69*s,166.69,1.44,.72,1.39,.39,'9f6875')
     line([(7.49*s,165.45,1.75),(7.61*s,167.66,1.91),(8.1*s,167.78,1.84),(8.23*s,167.1,1.82)],.17,'ecc3c2')
     onface([(s*.23,164.3),(s*.49,164.52),(s*.81,164.51)],.044,'653745')
     onface([(s*1.52,168.57),(s*3.75,168.08),(s*5.48,168.59)],.023,'b96971')
 onface([(.095,165.94),(.11,165.42),(.16,165.26)],.055,'fff4ef')
-ellipse(4.87,167.84,facez(4.87,167.84)+.032,.09,.092,.06,ink,N=6,K=8)
+ellipse(4.76,167.81,facez(4.76,167.81)+.032,.09,.092,.06,ink,N=6,K=8)
 # Eyelid, sclera, iris, pupil and lashes share blink deltas.
 for s in [-1,1]:
     group='Olho_'+side(s);blink='blink'+side(s).title()
     def eye(u,v,off=0):
-        x=s*(1.69+4.21*u); y=168.65+.76*u+(.568*v-.315)*sin(pi*u)**.74+.16*sin(pi*u)
+        x=s*(1.69+4.26*u); y=168.67+.645*u+(.532*v-.252)*sin(pi*u)**.82+.151*sin(pi*u)
         z=facez(x,y)+.069+.26*sin(pi*u)*max(0,1-v*v)
         return A([x,y,z+off])
     def shut(x,y,z):
@@ -152,12 +169,12 @@ for s in [-1,1]:
     def patch_eye(off,c,m):
         u=np.linspace(.0001,.9999,33); vs=np.linspace(-1,1,7)
         rows([[eye(t,v,off) for t in u] for v in vs],[[col(c(t,v)) for t in u] for v in vs],joint,m,flip=s<0)
-    patch_eye(0,lambda t,v:fade('fae9e9','754756',.85*ease((v+.74)/1.53)+.53*abs(2*t-1)**3),eyeM)
+    patch_eye(0,lambda t,v:fade('efdadd','744757',.92*ease((v+.75)/1.44)+.65*abs(2*t-1)**2),eyeM)
     group='Esclera_'+side(s)
     patch_eye(.02,lambda t,v:fade('110b16','460822',.52*(1-v)*.5),eyeM)
     group='Iris_'+side(s)
     irisM={blink:shut,'lookLeft':look(.83,0),'lookRight':look(-.83,0),'lookUp':look(0,.37),'lookDown':look(0,-.34)}
-    cx=3.52*s; cy=168.933
+    cx=3.54*s; cy=168.907
     def iris(x,y,o):
         return (x,y,facez(x,y)+.38+o-.075*((x-cx)**2+(y-cy)**2))
     def disk(rr,colour,off,dx=0,dy=0,diamond=0):
@@ -165,7 +182,7 @@ for s in [-1,1]:
         def radial(t):return 1/(abs(sin(t))+abs(cos(t))) if diamond else 1
         rows([[iris(cx+dx+rrx*cos(t)*radial(t),cy+dy+rry*sin(t)*radial(t),off) for t in u] for rrx,rry in rr],
              [[col(colour(j,t)) for t in u] for j in range(len(rr))],joint,irisM,closed=True,flip=True)
-    disk([(r,r*.724) for r in [.001,.29,.39,.58,.65,.695,.74]],lambda j,t:fade(['45011b','8d0824','cb0b27','ff162d','eb1024','3a0012','160817'][j],'260418',.77*ease((sin(t)+.43)/1.4)+.08*sin(17*t)),0)
+    disk([(r,r*.707) for r in [.001,.29,.39,.565,.641,.689,.716]],lambda j,t:fade(['45011b','8d0824','cb0b27','ff162d','eb1024','3a0012','160817'][j],'260418',.77*ease((sin(t)+.43)/1.4)+.08*sin(17*t)),0)
     disk([(.001,.001),(.119,.29),(.143,.344),(.21,.422)],lambda j,t:['260317','1e0514','ff7475','ff182a'][j],.019,diamond=1)
     for dx,dy,r in [(-.28,.26,.082),(.37,-.23,.046)]:
         disk([(.001,.001),(r,r)],lambda j,t:'fff7f7',.039,dx,dy)
@@ -174,7 +191,7 @@ for s in [-1,1]:
         u=(abs(x)-1.69)/4.21;h=168.6+.67*u-.37*sin(pi*u);base=eye(max(0,min(1,u)),1)[1]
         h+=(y-base)*.59
         return (x,h,facez(x,h)+.107)
-    for v,width,c in [(1,.154,'1c0e1a'),(-1,.039,'602833')]:
+    for v,width,c in [(1,.136,'1c0e1a'),(-1,.039,'602833')]:
         points=[eye(t,v,.388 if v==1 else .144) for t in np.linspace(.0001,.9999,36)]
         if v==1:points.extend([(6.32*s,169.59,facez(6.32,169.59)+.15)])
         sweep(points,lambda t:width*(sin(pi*t)**.57+.04)*(.64+t),c,m={blink:lid if v==1 else shut,'surprised':surprise},shade=0,k=8)
@@ -182,19 +199,19 @@ for s in [-1,1]:
         x0,y0,z0=eye(.74+.075*j,1,.10)
         line([(x0,y0,z0),(x0+.39*s,y0+.13,z0-.21),(x0+.65*s,y0+.36+.075*j,z0-.4)],.062,'20101f',m={blink:lid,'surprised':surprise},n=7)
     onface([(s*1.65,169.05),(s*3.2,169.97),(s*5.22,170.04),(s*5.99,169.84)],.033,'8d525d',{blink:lambda x,y,z:(x,y-.43,z-.12)})
-    onface([(s*2.02,168.42),(s*3.68,168.14),(s*5.19,168.52),(s*5.78,169.07)],.045,'9b4658',{blink:shut,'surprised':surprise},.063)
+    onface([(s*2.02,168.46),(s*3.68,168.27),(s*5.19,168.56),(s*5.78,169.07)],.027,'a35563',{blink:shut,'surprised':surprise},.063)
     for j in range(4):
         x,y,z=eye(.63+.07*j,-1,.15)
         line([(x,y,z),(x+.09*s,y-.122,z-.02),(x+.14*s,y-.20,z-.05)],.019,'58333f',m={blink:shut,'surprised':surprise},n=5,k=4)
     group='Sobrancelha_'+side(s)
     def brow(d):return lambda x,y,z:(x,y+d(abs(x)),facez(x,y+d(abs(x)))+z-facez(x,y))
     bm={'surprised':brow(lambda x:.99),'angry':brow(lambda x:(x-4)*.29),'happy':brow(lambda x:.36),'brow'+side(s).title():brow(lambda x:.66)}
-    onface([(1.28*s,169.79),(2.29*s,170.13),(4.91*s,170.67),(6.54*s,170.61)],.263,'30202c',bm,.109)
+    onface([(1.22*s,169.94),(2.19*s,170.16),(4.94*s,170.84),(6.54*s,170.61)],.263,'30202c',bm,.109)
     onface([(1.32*s,169.74),(2.11*s,170.05),(4.75*s,170.58),(6.4*s,170.69)],.082,'1b141e',bm,.12)
 
 group='Labios'
 def lip(u,v):
-    x=2.18*u;y=162.66-.087*u*u+(.112*v+.043-.07*bell(u/.26))*(1-u*u)
+    x=2.19*u;y=162.68-.135*u*u+(.079*v+.051-.087*bell(u/.27))*(1-u*u)
     return A([x,y,facez(x,y)+.075])
 def mouth(x,y,z,dy,dx=0):
     return (x+dx,y+dy,z+facez(x+dx,y+dy)-facez(x,y))
@@ -215,9 +232,9 @@ for s in [-1,1]:
     for t in V:
         R=[];CC=[]
         for u in U:
-            x,y,z=lip(u,s);q=y+s*t*(1-u*u)*(.55 if s==-1 else .32+.16*(1-bell(u/.21)))
+            x,y,z=lip(u,s);q=y+s*t*(1-u*u)*(.77 if s==-1 else .408+.155*(1-bell(u/.235)))
             R.append((x,q,facez(x,q)+.095-.06*t))
-            CC.append(fade(['35151e','af6971','c48288','d08f92','e1babe'][round(t*4)],'f1cecc',.31 if s<0 else .05))
+            CC.append(fade(['371723','94555e','b2757e','c9979e','e0c6c9'][round(t*4)],'f1cecc',.31 if s<0 else .05))
         P.append(R);C.append(CC)
     lipgrid(P,[s]*len(P),C)
     sweep([lip(u,s)+[0,0,.05] for u in U],lambda t:.039+.012*cos(t*2*pi),'37141f',m=lipM(s),k=5,shade=.0)
@@ -228,7 +245,7 @@ for t in (0,.42,1):
     rp=[];cl=[]
     for u in np.linspace(-.82,.82,24):
         x,y,z=lip(u,1)
-        q=y-.046-.069*t*(1-u*u)
+        q=y-.031-.035*t*(1-u*u)
         rp.append((x,q,facez(x,q)+.105))
         cl.append(fade('8c6974','fdf0eb',1-abs(u)**2-t*.16))
     P.append(rp);C.append(cl)
@@ -236,12 +253,20 @@ lipgrid(P,[1,.96,.81],C)
 group='Presas'
 for s in [-1,1]:
     x=s*1.27;y=lip(x/2.21,1)[1]-.025;z=facez(x,y)+.16
-    loft([(y-.221,.009,.008,z+.01,x-.02*s),(y,.158,.055,z,x),(y+.016,.025,.021,z,x)],'fff7f5',m={**lipM(1),'Eclipse':lambda a,h,b:(a+(a-x)*.38,h-1.98*max(0,y-h),b+.042)},K=10)
+    loft([(y-.167,.009,.008,z+.01,x-.02*s),(y,.158,.055,z,x),(y+.016,.025,.021,z,x)],'fff7f5',m={**lipM(1),'Eclipse':lambda a,h,b:(a+(a-x)*.38,h-2.69*max(0,y-h),b+.042)},K=10)
 group='Garganta';joint='neck'
-def nw(y):return 4.91+.06*(y-157)+.87*max(0,155-y)
+def nw(y):return 4.87+.045*(y-157)+.87*max(0,155-y)
 def nz(x,y):return .08+nw(y)*sqrt(max(.001,1-(x/nw(y))**2))
-def neckskin(x,y,z,a):return fade('d6aaaf','734d5b',.86*ease((y-156.6-.41*abs(x))/2.1)+.13*(1-cos(a)))
-loft([(y,nw(y),nw(y),.08) for y in np.linspace(151,165.9,28)],neckskin,lambda x,y,z:blend('neck','head',ease((y-159)/5)),K=64,shade=.065)
+def neckskin(x,y,z,a):
+    a=min(a,2*pi-a)
+    v=tom(a*.83)
+    # A sombra se concentra sob a mandíbula. O lado continua na mesma base.
+    h=157.76+.61*abs(x)+.25*max(0,3.1-z)
+    opacity=.48*ease((y-h+.54)/1.38)*ease((4.31+z)/5.46)
+    v=fade(v,'956e7a',opacity)
+    v=fade(v,'a87e89',.27*bell((abs(x)-(2.26+.28*(y-155)))/.46)*ease((y-154.68)/1.18))
+    return fade(v,'b5939c',.26*ease((155.46-y)/1.2))
+loft([(y,nw(y),nw(y),.08) for y in np.linspace(151,165.9,49)],neckskin,lambda x,y,z:blend('neck','head',ease((y-159)/5)),K=76,shade=.0)
 def tattoo(coords,r,c,s,fac=False):
     def bury(x,y,z):return (.33*x,y+.89,0.0)
     pts=CubicSpline(np.linspace(0,1,len(coords)),coords,bc_type='natural')(np.linspace(0,1,13))
@@ -260,7 +285,7 @@ joint='neck'
 loft([(y,a,.066,nz(0,y)+.052,0) for y,a in [(154.82,.02),(155.59,.39),(155.69,.555),(155.84,.32),(156.81,.01)]],'ff2033',shade=.12,K=10)
 group='Cruzes'
 for s in [-1,1]:
-    joint=side(s)+'Drop'; x=s*6.75
+    joint=side(s)+'Drop'; x=s*6.85
     sweep([(x+s*.127*cos(a),164.11+.87*sin(a),1.27+.63*cos(a)) for a in np.linspace(0,2*pi,26)],.094,silver,k=8,shade=.38)
     for sc,z,c in [(1.,2.23,'d7d2e2'),(.71,2.32,'13101c')]:
         w=.204*sc
@@ -468,7 +493,7 @@ for s in [-1,1]:
     for layer in [0,1]:
         group='Forro' if layer else 'Sobretudo'
         P=[];C=[]
-        for y in np.linspace(28,156,49):
+        for y in np.linspace(28,156,57):
             R=[];Q=[]
             for u in np.linspace(0,1,45):
                 x,h,z=coat(s,y,u,-.22*layer)
@@ -501,7 +526,7 @@ for s in [-1,1]:
     panel([(6.19,155.95,2.84),(5.83,154.81,5.5),(5.76,152.68,7.61),(6.11,150.87,9.52)],
           [(6.4,155.84,2.77),(8.78,154.16,4.64),(10.65,152.12,7.54),(13.34,149.62,8.97)])
     for j in range(2):
-        if s<0:sweep([(-9.63,148.39-j*1.62,11.34+j*.35),(-7.62,149.12-j*1.62,11.56+j*.35)],.173,silver,k=9,shade=.38)
+        if s<0:sweep([(-9.63,148.39-j*1.62,10.46+j*.66),(-7.62,149.12-j*1.62,10.84+j*.68)],.173,silver,k=9,shade=.38)
     sweep([coat(s,149,u,.079) for u in np.linspace(.48,1,16)],.086,'757087',k=5)
     sweep([(s*12.7,106,6.44),(s*15.95,112,3.6)],.29,ink)
 def eclipse(x,y,z,r,s):

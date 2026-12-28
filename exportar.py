@@ -95,7 +95,7 @@ def build(bones,parts,arms):
         presets[k]=dict(morphTargetBinds=[{**b,'weight':v} for b in binds['aa']]+(binds['ou'] if k=='oh' else []))
     custom={k:dict(morphTargetBinds=v) for k,v in binds.items() if k in ['Eclipse','browLeft','browRight']}
     custom['Eclipse']['materialColorBinds']=[dict(material=i,type='color',targetValue=[1,1,1,1]) for i,ma in enumerate(d['materials']) if ma['name'].startswith('Esclera')]
-    meta=dict(name='Eclipse Carmesim',version='0.1.0',authors=['DanAaz1'],licenseUrl='https://vrm.dev/licenses/1.0/',avatarPermission='onlyAuthor',commercialUsage='personalProfit',allowRedistribution=False,modification='allowModification')
+    meta=dict(name='Eclipse Carmesim',version='0.2.0',authors=['DanAaz1'],licenseUrl='https://vrm.dev/licenses/1.0/',avatarPermission='onlyAuthor',commercialUsage='personalProfit',allowRedistribution=False,modification='allowModification')
     human={k:{'node':j} for j,k in enumerate(joints) if not k.endswith(('Drop','Fringe','Bang','Chain','Tail','Tip')) and not k.startswith('Lock')}
     d['extensions']={'VRMC_vrm':dict(specVersion='1.0',meta=meta,humanoid=dict(humanBones=human),expressions=dict(preset=presets,custom=custom),lookAt={'type':'expression','offsetFromHeadBone':[0,.07,.07]})}
     springs=[]

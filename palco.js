@@ -39,7 +39,7 @@ export async function criar(canvas) {
  const gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});
  gl.setPixelRatio(Math.min(2,devicePixelRatio));gl.setClearColor(0,0);
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,10);
- const root=new T.Group(),model=(await new GLTFLoader().loadAsync('./Eclipse.vrm')).scene;
+ const root=new T.Group(),model=(await new GLTFLoader().loadAsync(window.embutido||'./Eclipse.vrm')).scene;
  scene.add(root);root.add(model);
  const b={},meshes=[];model.traverse(o=>{
   if(o.isBone)b[o.name]=o;
@@ -136,12 +136,12 @@ export async function criar(canvas) {
     if(n==='Chifres')m.visible=tf>.09;
     if(n==='Cabelo')mat.color.setRGB(1.034,.99-.098*tf,1-.07*tf);
     if(n.startsWith('Iris'))mat.color.setRGB(1.03+.85*tf,1,1);
-    if(n==='Rubi'||n==='Garganta')mat.color.setRGB(1+.18*tf,1,1);
+    if(n==='Rubi'||n==='Garganta')mat.color.setRGB(1+.048*tf,1,1);
     if(m.morphTargetDictionary)for(let [k,i] of Object.entries(m.morphTargetDictionary)){
      m.morphTargetInfluences[i]=k==='Eclipse'?(n==='Marca'?1:tf):(face[k]||0)
     }
   }
-  gem.material.opacity=.12+.51*fx+.19*sin(tf*Math.PI)+.075*breath;
+  gem.material.opacity=.035+.41*fx+.19*sin(tf*Math.PI)+.032*breath;
   lights.forEach((l,i)=>l.material.opacity=fx*(.57+sin(t*3)*.115)*(i%2?.65:1-clamp(i===0?o.blinkRight:o.blinkLeft)));
   fog.visible=ember.visible=fx>.005;fog.material.uniforms.f.value=fx;fog.material.uniforms.time.value=t;
   if(fog.visible){
