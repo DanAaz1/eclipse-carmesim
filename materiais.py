@@ -30,9 +30,16 @@ def mapa(group,P,pp):
     if name=='Seda':
         uv=[]
         for chunk in pp:
-            l=len(chunk);k={180:10,416:16,78:3,1056:44}.get(l,1)
+            l=len(chunk);k={72:6,180:10,416:16,78:3,1056:44,136:8}.get(l,1)
             uv.append(np.column_stack([np.arange(l)%k/k,(np.arange(l)//k)/(l//k)]))
         return name,np.vstack(uv)
     size={'Trama':14,'Canelado':8.4,'Couro':6,'Prata':3}[name]
     return name,np.column_stack([x+.31*z+.013*y,y+.14*z])/size
 
+
+def png(rgb):
+    """Codifica os mapas RGB gerados pela escultura sem ferramentas externas."""
+    w=np.clip(np.round(rgb),0,255).astype('u1')
+    def blk(h,x):return struct.pack('>I',len(x))+h+x+struct.pack('>I',zlib.crc32(h+x))
+    raw=b''.join(b'\0'+row.tobytes() for row in w)
+    return b'\x89PNG\r\n\x1a\n'+blk(b'IHDR',struct.pack('>IIBBBBB',w.shape[1],w.shape[0],8,2,0,0,0))+blk(b'IDAT',zlib.compress(raw,6))+blk(b'IEND',b'')

@@ -25,3 +25,27 @@ assert(mao(p,p,'right').horns);
 assert.equal(distancia([[1,0],[0,1]],[[1,0],[0,1]]),0);
 assert(distancia([[1,0],[1,0]],[[0,1],[0,1]])>.25);
 console.log('OK • glTF, rig, transformação, dedos, calibração, gesto e distância de voz');
+// A correção intermediária dos chifres não pode substituir o alvo do VRM.
+const springs=meta.extensions.VRMC_springBone;
+assert.equal(Object.keys(vrm.humanoid.humanBones).length,52);
+assert.equal(Object.keys(vrm.expressions.preset).length+Object.keys(vrm.expressions.custom).length,18);
+assert.equal(springs.colliders[0].node,vrm.humanoid.humanBones.head.node);
+assert.equal(springs.springs.filter(s=>s.colliderGroups?.includes(0)).length,9);
+const transform=vrm.expressions.custom.Eclipse;
+assert.equal(transform.materialColorBinds.length,2);
+for (const bind of transform.morphTargetBinds) {
+ const mesh=meta.meshes[meta.nodes[bind.node].mesh];
+ assert.equal(mesh.extras.targetNames[bind.index],'Eclipse');
+}
+assert(transform.morphTargetBinds.some(b=>meta.nodes[b.node].name==='Chifres'));
+for(const side of ['left','right']){
+ const target=meta.meshes.find(m=>m.name==='Iris_'+side).extras.targetNames;
+ assert(target.includes(side==='left'?'blinkLeft':'blinkRight'));
+ assert(!target.includes(side==='left'?'blinkRight':'blinkLeft'));
+ for(const dir of ['Up','Down','Left','Right'])assert(target.includes('look'+dir));
+}
+const facial=meta.images.find(i=>i.name==='Rosto');
+const offset=28+bytes.readUInt32LE(12)+meta.bufferViews[facial.bufferView].byteOffset;
+assert.equal(bytes.readUInt32BE(offset+16),1536);
+assert.equal(bytes.readUInt32BE(offset+20),1024);
+console.log('OK • textura facial, colisão do crânio, alvos dos chifres e controles dos olhos');

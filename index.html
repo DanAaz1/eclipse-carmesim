@@ -10,7 +10,7 @@ aside{width:342px;overflow:auto;border-left:1px solid #37363c;padding:24px;backg
 h1{font:27px Georgia,serif;letter-spacing:-.6px;margin:6px 0 20px}h2,summary,.tag{font-size:11px;text-transform:uppercase;color:#b5b1c1;letter-spacing:1.65px;font-weight:650;margin:0 0 13px}summary{cursor:pointer;margin:0}details[open] summary{margin-bottom:16px}
 header{display:flex;align-items:center;gap:9px}header .tag{color:#ffa3ab;margin:0}section,details{border-top:1px solid #37363c;padding:18px 0}label,p{display:block;margin:9px 0;color:#cdc9d1;font-size:13px}p{font-size:12px;color:#aeaab5}
 button,select,input:not([type=checkbox]){width:100%;min-width:0}button,select,.file{border:1px solid #41414b;background:#24242b;border-radius:8px;padding:10px 11px;font:inherit;font-size:13px;color:#ecebf4;cursor:pointer;transition:.16s}button:hover,.file:hover,button[aria-pressed=true]{border-color:var(--s);background:#432431;color:white}button:disabled{opacity:.55;cursor:default}.accent{background:#c02b47;color:white;border-color:#e83f59;font-weight:600;min-height:42px}.row{display:flex;gap:8px;align-items:center;margin:9px 0}.row>*{flex:1;min-width:0}
-input{accent-color:var(--s)}input[type=range]{height:5px;margin:10px 0 14px}input[type=file]{display:none}label.file{display:block;text-align:center}
+output{color:#ffacb8;font-variant-numeric:tabular-nums;float:right}.phase{margin:13px 0 0}input{accent-color:var(--s)}input[type=range]{height:5px;margin:10px 0 14px}input[type=file]{display:none}label.file{display:block;text-align:center}
 #estado{border-radius:8px;padding:10px 13px;background:#222128;line-height:1.5;font-size:12px;color:#ccc9d8;margin:10px 0 18px}
 #views{display:flex;gap:5px;position:absolute;left:50%;bottom:20px;transform:translateX(-50%);padding:5px;border:1px solid #ffffff2e;border-radius:13px;background:#15141ad9;backdrop-filter:blur(18px)}
 #views button{background:transparent;width:auto;border-color:transparent;padding:8px 13px;white-space:nowrap}#views button:hover,#views button.on{background:#ffffff22}
@@ -19,19 +19,21 @@ kbd,input.key{font:12px monospace;padding:4px 7px;background:#0003;color:#dfdce5
 input.key{max-width:84px;text-align:center}#keys label{height:25px}
 meter{display:block;width:100%}body.obs,body.obs main{background:transparent!important}body.obs aside,body.obs #views,body.obs #full,body.clean aside,body.clean #views,body.clean #full,body.demo .capture{display:none}
 #wait{pointer-events:none;position:absolute;top:49%;width:100%;text-align:center;text-shadow:0 1px 7px black}
-@media(max-width:790px){body{flex-direction:column}aside{width:100%;height:42%;padding:15px 19px}#views{bottom:8px}#views button{font-size:11px;padding:7px}body.clean main,body.obs main{height:100%}}
+@media(max-width:790px){body{flex-direction:column}aside{width:100%;height:42%;padding:15px 19px}#views{bottom:8px}#views button{font-size:11px;padding:6px}#views{gap:2px}body.clean main,body.obs main{height:100%}}
 </style></head>
 <body>
 <main id="scene"><canvas id="canvas"></canvas><div id="wait">Carregando o modelo 3D…</div>
 <button id="full" title="Tela cheia · Esc para sair" aria-label="Tela cheia">⛶</button>
-<nav id="views"><button class="on" data-v="0">Rosto</button><button data-v="1">Perfil</button><button data-v="2">Corpo</button><button data-v="3">Costas</button><button data-v="4">Girar</button></nav></main>
+<nav id="views"><button class="on" data-v="0">Rosto</button><button data-v="5">¾</button><button data-v="1">Perfil</button><button data-v="2">Corpo</button><button data-v="3">Costas</button><button data-v="4">Girar</button></nav></main>
 <aside>
-<header><svg width="26" height="32" viewBox="0 0 32 40" aria-hidden="true"><path d="M13 5A15 15 0 0 0 13 35Q-4 20 13 5M19 5A15 15 0 0 1 19 35Q36 20 19 5" fill="#cac7d6"/><path d="M16 0L19 17 26 20 19 23 16 40 13 23 6 20 13 17Z" fill="#ff3e5e"/></svg><span class="tag">Estúdio local &nbsp; / &nbsp; 0.2</span></header>
+<header><svg width="26" height="32" viewBox="0 0 32 40" aria-hidden="true"><path d="M13 5A15 15 0 0 0 13 35Q-4 20 13 5M19 5A15 15 0 0 1 19 35Q36 20 19 5" fill="#cac7d6"/><path d="M16 0L19 17 26 20 19 23 16 40 13 23 6 20 13 17Z" fill="#ff3e5e"/></svg><span class="tag">Estúdio local &nbsp; / &nbsp; 0.3</span></header>
 <h1>Eclipse Carmesim</h1>
 <button class="accent" id="tf">Ativar transformação</button>
+<label for="phase" class="phase">Transformação <output id="value">0%</output></label>
+<input type="range" id="phase" min="0" max="100" step="1" value="0" aria-label="Porcentagem da transformação">
 <div class="row"><button id="happy">Sorrir</button><button id="angry">Irritação</button><button id="surprised">Surpresa</button></div>
 <div class="row"><button id="wind">Testar física</button><button id="reset">Centralizar</button></div>
-<p>Arraste para girar e use a roda para aproximar.</p><div role="status" id="estado">Câmera e microfone desligados.</div>
+<p>Arraste para girar ou inclinar. Use a roda para aproximar.</p><div role="status" id="estado">Câmera e microfone desligados.</div>
 <section class="capture"><h2>Movimento</h2>
 <label for="camera">Câmera</label><select id="camera"><option value="">Padrão do sistema</option></select>
 <div class="row"><button id="start">Ligar câmera</button><button id="cal" disabled>Calibrar rosto</button></div>

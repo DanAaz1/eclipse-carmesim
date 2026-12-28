@@ -1,5 +1,5 @@
 {
-"name":"eclipse-carmesim","version":"0.2.0","private":true,"type":"module",
+"name":"eclipse-carmesim","version":"0.3.0","private":true,"type":"module",
 "scripts":{"painel":"esbuild estudio.js --bundle --minify --format=esm --outfile=build/estudio.min.js","test":"node testes.mjs"},
 "dependencies":{"@mediapipe/tasks-vision":"0.10.21","three":"0.174.0"},
 "devDependencies":{"esbuild":"0.25.5","gltf-validator":"2.0.0-dev.3.10","@pixiv/three-vrm":"3.4.1"}

@@ -2,6 +2,10 @@
 
 Este é meu personagem original e meu modelo 3D próprio. Criei este projeto para usar como VTuber. As imagens anexas são as minhas referências de design aprovadas. Você vai trabalhar no modelo que já existe, preservando sua identidade. Não use uma base pronta de outro personagem, não adapte um avatar de terceiros e não substitua a malha por um desenho plano.
 
+## Estado em 28 de dezembro de 2026
+
+A revisão 0.3 mantém as duas formas aprovadas em conceito. Falta a avaliação visual do modelo atualizado pelo autor. Para continuar, use os arquivos da versão 0.3 neste pacote e preserve uma cópia antes de editar. Consulte [README.md](README.md), [TESTES-03.md](TESTES-03.md) e [Comparacao-v03.png](Comparacao-v03.png). Os parágrafos seguintes registram o pedido original de passagem da 0.2 para a 0.3.
+
 ## Acesso e ponto de partida
 
 Trabalhe exclusivamente no [repositório privado DanAaz1/eclipse-carmesim](https://github.com/DanAaz1/eclipse-carmesim). Nunca mexa nos meus outros projetos. A revisão de referência é [e353625](https://github.com/DanAaz1/eclipse-carmesim/commit/e3536258c40580bbb570ddf5a907be228e72e7a6). Confira a main atual e preserve qualquer trabalho posterior. Se o conector estiver em outra conta ou o GitHub estiver indisponível, abra o pacote Eclipse-Projeto.zip que estou enviando. Crie uma branch de trabalho e mantenha uma cópia da versão 0.2.

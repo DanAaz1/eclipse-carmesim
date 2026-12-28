@@ -52,11 +52,12 @@ for o in sc.objects:
     if o.data.shape_keys:
         for k in o.data.shape_keys.key_blocks:
             if k.name=='Eclipse':key(k,'value',tf)
+            if k.name=='Impulso':key(k,'value',[(1,0),(32,0),(49,1),(72,0),(107,0),(122,1),(138,0),(144,0)])
             if k.name=='happy':key(k,'value',[(f,v*.82) for f,v in tf])
             if k.name=='aa':key(k,'value',[(f,v*.135) for f,v in tf])
             if k.name.startswith('blink'):key(k,'value',[(1,0),(29,0),(37,1),(43,1),(51,0),(142,0)])
 for f in range(1,146,3):
-    for name,axis,v in [('head',(0,0,1),-.18*sin((f-1)*.043)),('Bang',(1,0,0),.033*sin(f*.092)),('rightDrop',(0,1,0),.083*sin(.168*f)),('leftDrop',(0,1,0),.073*sin(.168*f+.32))]:
+    for name,axis,v in [('head',(0,0,1),-.18*sin((f-1)*.043)),('Bang',(1,0,0),.021*sin(f*.092)),('leftFringe',(0,0,1),.023*sin(.085*f+.41)),('rightFringe',(0,0,1),.029*sin(.103*f+.78)),*[('Lock'+str(i),(0,1,0),.035*sin(f*.076+i*.42)) for i in range(6)],('rightDrop',(0,1,0),.083*sin(.168*f)),('leftDrop',(0,1,0),.073*sin(.168*f+.32))]:
         turn(name,axis,v)
         rig.pose.bones[name].keyframe_insert('rotation_quaternion',frame=f)
 sc.world=b.data.worlds.new('Estúdio')
@@ -66,7 +67,7 @@ sc.cycles.samples=5;sc.cycles.use_denoising=False
 sc.render.resolution_x=sc.render.resolution_y=1080
 sc.render.resolution_percentage=100
 sc.view_settings.view_transform='Standard'
-for n,y,h in [('Corpo inteiro',.925,1.98),('Busto',1.644,.481)]:
+for n,y,h in [('Corpo inteiro',.925,1.98),('Busto',1.648,.458)]:
     cam=b.data.cameras.new(n)
     cam.type='ORTHO';cam.ortho_scale=h
     ob=b.data.objects.new(n,cam)
